@@ -1,26 +1,30 @@
 # msp-soc-monitoring-lab
-This Repo is for documentation and updates on my local MSP/SOC monitoring setup.
 
-## Project Objectives
-* **Monitoring & Visibility:** Build a self-hosted monitoring and logging environment to provide centralized visibility of system health, performance, and operational events.
+## Project Overview
+This project demonstrates the deployment and validation of a self-hosted monitoring and logging platform using Docker containers hosted on Debian. The environment includes centralized logging, real-time monitoring, automated alerting, and incident testing to emulate common operational scenarios.
 
-* **Alerting & Automation:** Configure automated monitoring and notification workflows to improve visibility of service issues.
+## Key Skills Demonstrated
+* Monitoring and observability
+* Log aggregation and analysis
+* Incident detection and response
+* Infrastructure troubleshooting
+* Linux administration
+* Docker container management
+* Alerting and notifications
+* Technical documentation
 
-* **Testing & Troubleshooting:** Conduct controlled failure simulations to validate monitoring coverage, alerting effectiveness, and document troubleshooting procedures and outcomes.
-
-
-## Architecture
-* Hyper-V - Running Debian
-* Docker
-* Portainer
-    * Grafana
-    * Loki
-    * Nginx (My Target URL)
-    * Node-exporter
-    * Prometheus
-    * Promtail
-    * Uptime-Kuma
- * Discord - Integration with Grafana
+## Technology Stack
+* **Hyper-V** - Virtualisation Platform
+* **Debian OS** - Operating System
+* **Docker** - Container Hosting
+* **Portainer** - Container Management
+    * **Grafana** - Monitoring dashboards and alerting
+    * **Loki** - Log aggregation
+    * **Nginx** - Test workload/target URL
+    * **Prometheus** - Metrics Collection
+    * **Promtail** - Log shipping
+    * **Uptime-Kuma** - Availability Monitoring
+ * **Discord** - Alert notifications
 
 ## Screenshots
 ### Debian VM | SSH through PuTTy:
@@ -101,7 +105,7 @@ Running `pkill yes` inside of PuTTy terminates all of the active vCPU Workers.
 
 ### Disk Usage
 
-Running `sudo fallocate -l 6G /filltest.img` created a 6Gb  (Evident from the `6G`) temporary file stored on my Virtual Disk. This emulates an increase in disk usage which puts it above the threshold set of 85%.
+Running `sudo fallocate -l 6G /filltest.img` creates a 6Gb temporary file to emulate an increase in disk usage which puts it above the threshold set of 85%.
 
 #### Expected result:
 
