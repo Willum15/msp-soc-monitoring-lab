@@ -32,7 +32,7 @@ This Repo is for documentation and updates on my local MSP/SOC monitoring setup.
 <img width="2123" height="1141" alt="image" src="https://github.com/user-attachments/assets/dc21a4f9-d9ae-4370-a103-6922281b8afd" />
 
 ## Alert Rules inside of Grafana:
-If CPU Usage reaches 80% or Disk Space goes above 85% an alert will be sent to my Discord Server using my discord bot "SOC-Bot".
+If CPU Usage reaches 80% or Disk Usage goes above 85% an alert will be sent to my Discord Server using my discord bot "SOC-Bot".
 
 <img width="1691" height="587" alt="image" src="https://github.com/user-attachments/assets/c62f6424-ee71-4171-909b-204c2ebf7cf5" />
 
@@ -91,8 +91,31 @@ The way I forced CPU Usage to rise was to Add 2 more workers using `yes > /dev/n
 Running `pkill yes` inside of PuTTy terminates all of the active vCPU Workers.
 <img width="476" height="187" alt="image" src="https://github.com/user-attachments/assets/1312d7f4-3af6-49b2-a046-bb5c36f4aa46" />
 
+## Disk Usage
 
+Running `sudo fallocate -l 6G /filltest.img` created a 6Gb  (Evident from the `6G`) temporary file stored on my Virtual Disk. This emulates an increase in disk usage which puts it above the threshold set of 85%.
 
+### Expected result:
+
+`sudo fallocate -l 6G /filltest.img` puts the **Disk Space Critical** Alert Rule into "Firing" mode which sends an Alert to Discord.
+
+<img width="1283" height="162" alt="image" src="https://github.com/user-attachments/assets/d9dcebd9-ff73-47ea-85c6-11c34ef78d88" />
+<br><br>
+<img width="1534" height="694" alt="image" src="https://github.com/user-attachments/assets/04f05950-314e-4cbe-9439-c442606e4757" />
+<br><br>
+
+The Disk Usage increase is evident in my **Grafana** dashboard.
+
+<img width="1625" height="972" alt="image" src="https://github.com/user-attachments/assets/e03ee2cb-1f08-43c0-ad4a-be08ddf0e598" />
+
+### Resolution
+In a real world scenario you will obviously look into re-locating files that are no longer necessary on the server, increasing the disk partition or delete files.
+
+In this lab I am going to be deleting the previously created temporary file using `sudo rm -f /filltest.img && df -h /` in my SSH session.
+
+<img width="1214" height="406" alt="image" src="https://github.com/user-attachments/assets/87b6719d-6ab3-4f6d-bb17-084a53b8d0e2" />
+<br><br>
+<img width="1519" height="688" alt="image" src="https://github.com/user-attachments/assets/a17f5e34-0085-44a6-850f-5dbb7e05f887" />
 
 
 
