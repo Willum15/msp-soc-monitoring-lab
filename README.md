@@ -47,19 +47,19 @@ If CPU Usage reaches 80% or Disk Space goes above 85% an alert will be sent to m
 # Failure Scenarios
 
 ## Stop Nginx Service:
-After running **docker stop nginx-target** through my PuTTY SSH session, the container was stopped and Uptime-Kuma detected that it was unreachable after the first 20 second interval.
+After running `docker stop nginx-target` through my PuTTY SSH session, the container was stopped and Uptime-Kuma detected that it was unreachable after the first 20 second interval.
 
 <img width="398" height="63" alt="image" src="https://github.com/user-attachments/assets/d397af40-6bdd-4a08-871a-f6d556f1263b" />
 
 <img width="1424" height="1137" alt="image" src="https://github.com/user-attachments/assets/b9117838-d556-4b69-98cc-de9bcc28e26a" />
 
 ### Logs Captured
-The image below shows the logs captured through Grafana and Loki integration to **nginx-target** .
+The image below shows the logs captured through Grafana and Loki integration to `nginx-target`.
 
 <img width="1000" height="705" alt="image" src="https://github.com/user-attachments/assets/8237eee3-5d05-4877-8785-a4d1929e9198" />
 
 ### Resolution
-Using **Docker start nginx-target** spins up the container again. After the first 20 second interval Uptime-Kuma has detected a reconnection and now shows "Up"
+Using `Docker start nginx-target` spins up the container again. After the first 20 second interval Uptime-Kuma has detected a reconnection and now shows "Up".
 
 <img width="2013" height="1042" alt="image" src="https://github.com/user-attachments/assets/59c0198c-b791-4d3f-943f-170564cccc59" />
 
