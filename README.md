@@ -54,7 +54,7 @@ After running `docker stop nginx-target` through my PuTTY SSH session, the conta
 <img width="1424" height="1137" alt="image" src="https://github.com/user-attachments/assets/b9117838-d556-4b69-98cc-de9bcc28e26a" />
 
 ### Logs Captured
-The image below shows the logs captured through Grafana and Loki integration to `nginx-target`.
+The image below shows the logs captured through Grafana and Loki integration to `nginx-target.`
 
 <img width="1000" height="705" alt="image" src="https://github.com/user-attachments/assets/8237eee3-5d05-4877-8785-a4d1929e9198" />
 
