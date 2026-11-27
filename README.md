@@ -64,3 +64,35 @@ Using `Docker start nginx-target` spins up the container again. After the first 
 <img width="2013" height="1042" alt="image" src="https://github.com/user-attachments/assets/59c0198c-b791-4d3f-943f-170564cccc59" />
 
 
+## CPU Usage
+Running `for i in {1..5}; do yes > /dev/null & done` through my SSH session in PuTTy runs 5 CPU Workers which forces a CPU Usage increase. This will push my CPU Usage above the alert threshold of 80% and notify me through Webhook to a discord server.
+
+### 60-90 Seconds after running:
+* CPU Usage rising - 17.5%
+* System Load rising - 77.5%
+
+<img width="843" height="616" alt="image" src="https://github.com/user-attachments/assets/1601df8d-8cbc-4c3a-9eeb-253ff27e2762" />
+
+### Unexpected result and workaround:
+
+After a few minutes of watching CPU Usage after running 5 CPU workers I found that the CPU Usage was not rising as much as I expected.
+
+The way I forced CPU Usage to rise was to Add 2 more workers using `yes > /dev/null & yes > /dev/null &`. This pushes my vCPUs to the limit as 7 Workers are fighting over 6 vCPUs.
+
+#### Workaround result:
+<img width="1632" height="960" alt="image" src="https://github.com/user-attachments/assets/f3d14e1f-ce6b-469d-b091-0ca470eefe6f" />
+
+#### Discord Integration Alert:
+<img width="1279" height="881" alt="image" src="https://github.com/user-attachments/assets/92f7c083-ab13-43bf-9d1f-a8ddbd044f3b" />
+
+
+#### Terminating vCPU Workers:
+
+Running `pkill yes` inside of PuTTy terminates all of the active vCPU Workers.
+<img width="476" height="187" alt="image" src="https://github.com/user-attachments/assets/1312d7f4-3af6-49b2-a046-bb5c36f4aa46" />
+
+
+
+
+
+
