@@ -1,7 +1,7 @@
 # msp-soc-monitoring-lab
 This Repo is for documentation and updates on my local MSP/SOC monitoring setup.
 
-What I have used:
+# Architecture
 * Hyper-V - Running Debian
 * Docker
 * Portainer
@@ -12,6 +12,7 @@ What I have used:
     * Prometheus
     * Promtail
     * Uptime-Kuma
+ * Discord - Integration with Grafana
 
 # Debian VM | SSH through PuTTy:
 <img width="2106" height="1212" alt="image" src="https://github.com/user-attachments/assets/217d82ae-1e3b-409d-9790-8b323cbe3bfe" />
@@ -24,3 +25,9 @@ What I have used:
 
 # Healthy Baseline reading on Grafana:
 <img width="2123" height="1141" alt="image" src="https://github.com/user-attachments/assets/dc21a4f9-d9ae-4370-a103-6922281b8afd" />
+
+# Alert Rules inside of Grafana
+If CPU Usage reaches 80% or Disk Space goes above 85% an alert will be sent to my Discord Server using my discord bot "SOC-Bot".
+<img width="1691" height="587" alt="image" src="https://github.com/user-attachments/assets/c62f6424-ee71-4171-909b-204c2ebf7cf5" />
+
+
