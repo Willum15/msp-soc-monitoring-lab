@@ -46,11 +46,11 @@ If CPU Usage reaches 80% or Disk Usage goes above 85% an alert will be sent to m
 
 # Failure Scenarios
 
-## Stop Nginx Service:
+## Stop Nginx Service
 After running `docker stop nginx-target` through my PuTTY SSH session, the container was stopped and Uptime-Kuma detected that it was unreachable after the first 20 second interval.
 
 <img width="398" height="63" alt="image" src="https://github.com/user-attachments/assets/d397af40-6bdd-4a08-871a-f6d556f1263b" />
-
+<br><br>
 <img width="1424" height="1137" alt="image" src="https://github.com/user-attachments/assets/b9117838-d556-4b69-98cc-de9bcc28e26a" />
 
 ### Logs Captured
@@ -59,7 +59,7 @@ The image below shows the logs captured through Grafana and Loki integration to 
 <img width="1000" height="705" alt="image" src="https://github.com/user-attachments/assets/8237eee3-5d05-4877-8785-a4d1929e9198" />
 
 ### Resolution
-Using `Docker start nginx-target` spins up the container again. After the first 20 second interval Uptime-Kuma has detected a reconnection and now shows "Up".
+Using `Docker start nginx-target` spins up the container again. After the first 20 second interval, Uptime-Kuma has detected a reconnection and now shows "Up".
 
 <img width="2013" height="1042" alt="image" src="https://github.com/user-attachments/assets/59c0198c-b791-4d3f-943f-170564cccc59" />
 
@@ -109,7 +109,7 @@ The Disk Usage increase is evident in my **Grafana** dashboard.
 <img width="1625" height="972" alt="image" src="https://github.com/user-attachments/assets/e03ee2cb-1f08-43c0-ad4a-be08ddf0e598" />
 
 ### Resolution
-In a real world scenario you will obviously look into re-locating files that are no longer necessary on the server, increasing the disk partition or delete files.
+In a real world scenario if this happened you would usually increase the size of the disk partition on the server or re-locate/delete d
 
 In this lab I am going to be deleting the previously created temporary file using `sudo rm -f /filltest.img && df -h /` in my SSH session.
 
@@ -117,5 +117,38 @@ In this lab I am going to be deleting the previously created temporary file usin
 <br><br>
 <img width="1519" height="688" alt="image" src="https://github.com/user-attachments/assets/a17f5e34-0085-44a6-850f-5dbb7e05f887" />
 
+## Server Outage
+In this lab to simulate a server outage I have disabled the virtual switch adapter from within HyperV Manager.
+
+<img width="902" height="859" alt="image" src="https://github.com/user-attachments/assets/eec78097-8f21-4778-85d8-680380ba11b2" />
+
+
+### Result
+PuTTy disconnects my open SSH Session.
+<img width="1175" height="661" alt="image" src="https://github.com/user-attachments/assets/5d0d2892-ee45-4ace-a5f1-9b10a4373d80" />
+
+My containers are no longer reachable through URL.
+<img width="680" height="667" alt="image" src="https://github.com/user-attachments/assets/6d6e17b5-89bd-4e76-9c55-865e0897ddc8" />
+
+### Resolution
+
+Switching the Virtual switch back to **Default Switch** simulates a network coming back online. 
+
+<img width="902" height="859" alt="image" src="https://github.com/user-attachments/assets/36de146e-472a-44a0-8ebf-5707cecc86bf" />
+
+#### Uptime-Kuma 
+During the outage, Uptime-Kuma made note of this and logged both monitors as "Down"
+<img width="2103" height="1231" alt="image" src="https://github.com/user-attachments/assets/cb330a87-7992-4edb-b206-2b3ddb5544bb" />
+
+#### PuTTy
+Once the network come back online and the server was reachable, I was able to open another SSH session through PuTTy.
+
+<img width="985" height="681" alt="image" src="https://github.com/user-attachments/assets/0347f26c-fd85-429d-b869-6b6eeec8b136" />
+
+
+#### Logs
+These logs are taken from the Loki integration inside of Grafana detailing packet loss and unsuccessful pings after the server lost connection.
+
+<img width="1465" height="795" alt="image" src="https://github.com/user-attachments/assets/b2c9e83a-2d35-41c7-a72d-98e82ba72b6a" />
 
 
