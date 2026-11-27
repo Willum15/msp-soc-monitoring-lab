@@ -24,6 +24,9 @@ This Repo is for documentation and updates on my local MSP/SOC monitoring setup.
 <img width="2121" height="592" alt="image" src="https://github.com/user-attachments/assets/27fb8924-271e-4e3d-af22-ee1e19d0b50e" />
 
 # Healthy Baseline reading on Grafana:
+* CPU Usage - 1.8% average
+* RAM Usage - 72.4% average
+* Root FS (File System) - 53.5%
 <img width="2123" height="1141" alt="image" src="https://github.com/user-attachments/assets/dc21a4f9-d9ae-4370-a103-6922281b8afd" />
 
 # Alert Rules inside of Grafana
